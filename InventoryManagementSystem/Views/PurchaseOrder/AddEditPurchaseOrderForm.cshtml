@@ -1,0 +1,657 @@
+﻿@model InventoryManagementSystemClassLibrary.Model.PurchaseOrderModel
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0 text-primary">
+        @(Model.PurchaseOrderId > 0 ? "Edit Purchase Order" : "Add Purchase Order")
+    </h3>
+    @if (Model.PurchaseOrderId > 0)
+    {
+        <div class="text-muted fw-semibold fs-3">
+            PO Sr Number: <span class="text-dark">@Model.POSrNumber</span>
+        </div>
+    }
+</div>
+
+
+<style>
+    .select2-selection__choice {
+        border-radius: 20px !important;
+        color: white;
+        background-color: #5D87FF !important;
+        font-size: 13px !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        color: white !important;
+    }
+
+</style>
+
+
+@using (Html.BeginForm("SavePurchaseOrder", "PurchaseOrder", FormMethod.Post, new { enctype = "multipart/form-data", id = "purchaseOrderForm" }))
+{
+    @Html.ValidationSummary(true);
+
+    @Html.HiddenFor(model => model.PurchaseOrderId)
+
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Vendor & PO Info</h5>
+        </div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.PODate, htmlAttributes: new { @class = "form-label" })
+                @Html.ValidationMessageFor(model => model.PODate, "*", new { @class = "text-danger" })
+                @if (Model.PurchaseOrderId > 0)
+                {
+                    @Html.TextBoxFor(model => model.PODate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => model.PODate, new { @class = "form-control", type = "date", @Value = DateTime.Now.ToString("yyyy-MM-dd") })
+                }
+
+            </div>
+
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.VendorId, htmlAttributes: new { @class = "form-label" })
+                @Html.ValidationMessageFor(model => model.VendorId, "*", new { @class = "text-danger" })
+                @Html.DropDownListFor(model => model.VendorId, new SelectList(Model.VendorList, "VendorId", "VendorName"), "Select Vendor", new { @class = "form-select", id = "vendorSelect" })
+
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.VendorContactId, htmlAttributes: new { @class = "form-label" })
+                @Html.ValidationMessageFor(model => model.VendorContactId, "*", new { @class = "text-danger" })
+                @Html.DropDownListFor(model => model.VendorContactId, new SelectList(new List<SelectListItem>(), "Value", "Text"), "Select Contact", new { @class = "form-select", id = "vendorContactSelect", disabled = "disabled" })
+
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.PaymentTerms, htmlAttributes: new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.PaymentTerms, new { @class = "form-control", placeholder = "e.g. Net 30" })
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Delivery & Notes</h5>
+        </div>
+        <div class="card-body row g-3">
+            <div class="col-md-4">
+                @Html.LabelFor(model => model.ExpectedDeliveryDate, htmlAttributes: new { @class = "form-label" })
+                @Html.ValidationMessageFor(model => model.ExpectedDeliveryDate, "*", new { @class = "text-danger" })
+                @Html.TextBoxFor(model => model.ExpectedDeliveryDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+
+
+            </div>
+            <div class="col-md-8">
+                @Html.LabelFor(model => model.OrderNotes, htmlAttributes: new { @class = "form-label" })
+                @Html.TextAreaFor(model => model.OrderNotes, new { @class = "form-control", rows = 1, placeholder = "Any additional instructions..." })
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Upload Documents @Html.ValidationMessageFor(model => model.UploadedDocsList, "*", new { @class = "text-danger" })</label>
+                <input type="file" id="fileInput" class="form-control" multiple />
+                <small class="text-muted">Accepted: PDF, JPG, PNG.</small>
+                <div id="fileTags" class="mt-2 d-flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Product Details @Html.ValidationMessageFor(model => model.PurchaseOrderDetailsList, "*", new { @class = "text-danger" })</h5>
+        </div>
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="form-label">Select Products</label>
+                <select id="productSelect" class="form-control" multiple>
+                    @foreach (var product in Model.ProductList)
+                    {
+                        bool isSelected = false;
+                        if (Model.PurchaseOrderDetailsList != null)
+                        {
+                            isSelected = Model.PurchaseOrderDetailsList.Any(p => p.ProductId == product.ProductId);
+                        }
+                        <option value="@product.ProductId" @(isSelected ? "selected disabled" : "")>
+                            @product.ProductName
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <table class="table table-bordered" id="productTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody style="overflow-y:scroll; max-height: 100px;">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Summary & Submit</h5>
+        </div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-3">
+                    <label class="form-label d-block" for="invoiceYes">Invoice Received <span>@Html.ValidationMessageFor(model => model.InvoiceReceived, "*", new { @class = "text-danger " })</span></label>
+                <div class="form-check form-check-inline">
+                    @Html.RadioButtonFor(model => model.InvoiceReceived, true, new { @class = "form-check-input", id = "invoiceYes" })
+                    <label class="form-check-label" for="invoiceYes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    @Html.RadioButtonFor(model => model.InvoiceReceived, false, new { @class = "form-check-input", id = "invoiceNo" })
+                    <label class="form-check-label" for="invoiceNo">No</label>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                @Html.LabelFor(model => model.LKPPurchaseOrderStatusId, "Purchase Order Status", new { @class = "form-label" })
+                @Html.ValidationMessageFor(model => model.LKPPurchaseOrderStatusId, "*", new { @class = "text-danger" })
+                @Html.DropDownListFor(
+                    model => model.LKPPurchaseOrderStatusId,
+                    new SelectList(Model.PurchaseOrderStatusList, "LKPPurchaseOrderStatusId", "PurchaseOrderStatus"),
+                    "-- Select Status --",
+                    new { @class = "form-select", id = "LKPPurchaseOrderStatusId" }
+                )
+
+            </div>
+            @if (Model.ActualDeliveryDate != null)
+            {
+                <div class="col-md-3">
+                    @Html.LabelFor(model => model.ActualDeliveryDate, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(
+                        model => model.ActualDeliveryDate,
+                        "{0:yyyy-MM-dd}",
+                        new { @class = "form-control", type = "date", @readonly = "readonly" }
+                    )
+                </div>
+            }
+
+
+
+            <div class="col-md-12 d-flex justify-content-end gap-2">
+                <button type="button" id="submitBtn" class="btn btn-primary">Submit Order</button>
+                @if (Model.PurchaseOrderId == 0)
+                {
+                    <button type="reset" class="btn btn-outline-danger">Reset</button>
+                }
+            </div>
+        </div>
+    </div>
+
+}
+
+
+@section scripts {
+
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+   
+    <script>
+        window.existingFiles = [];
+        let productMap = {};
+        let existingProductIds = [];
+        let selectedProducts = new Map();
+        let fileInput;
+        let filesArray = [];
+
+        $(document).ready(function () {
+            $('.select2').select2({
+                placeholder: "Select...",
+                allowClear: true,
+                closeOnSelect: false,
+                width: 'resolve',
+            });
+
+            //Rendering the Existing Files.
+            fileInput = document.getElementById('fileInput');
+            renderExistingFiles();
+
+
+            //Rendering the Dropdown Dynamically.
+            const preSelectedVendorId = '@Model.VendorId';
+            const preSelectedContactId = '@Model.VendorContactId';
+            if (preSelectedVendorId && preSelectedVendorId !== '0') {
+                $('#vendorSelect').val(preSelectedVendorId);
+
+                $.post('@Url.Action("PopulateVendorContactListByVendorId", "PurchaseOrder")',
+                    { SearchedVendorId: preSelectedVendorId },
+                    function (data) {
+                        const $contactSelect = $('#vendorContactSelect');
+                        $contactSelect.empty().append('<option value="">Select Contact</option>');
+
+                        $.each(data, (i, item) => {
+                            $contactSelect.append(`<option value="${item.VendorContactId}">${item.Name}</option>`);
+                        });
+
+                        $contactSelect.prop('disabled', false);
+
+                        if (preSelectedContactId && preSelectedContactId !== '0') {
+                            $contactSelect.val(preSelectedContactId);
+                        }
+                    }
+                ).fail(() => alert('Failed to load vendor contacts.'));
+            }
+
+            $('#vendorSelect').on('change', function () {
+                const vendorId = $(this).val();
+                const $contactSelect = $('#vendorContactSelect');
+
+                if (vendorId) {
+                    $.post('@Url.Action("PopulateVendorContactListByVendorId", "PurchaseOrder")',
+                        { SearchedVendorId: vendorId },
+                        function (data) {
+                            $contactSelect.empty().append('<option value="">Select Contact</option>');
+
+                            if (data.length === 0) {
+                                $contactSelect.prop('disabled', true);
+                            } else {
+                                $.each(data, (i, item) => {
+                                    $contactSelect.append(`<option value="${item.VendorContactId}">${item.Name}</option>`);
+                                });
+                                $contactSelect.prop('disabled', false);
+                            }
+                        }).fail(() => alert('Failed to load vendor contacts.'));
+                } else {
+                    $contactSelect.empty().append('<option value="">Select Contact</option>').prop('disabled', true);
+                }
+            });
+
+
+            $("#purchaseOrderForm").validate().settings.onfocusout = function (element) {
+                this.element(element);
+            };
+
+
+            //Final Submitting the Order
+            $('#submitBtn').on('click', function (e) {
+                e.preventDefault();
+
+                const $form = $('#purchaseOrderForm');
+                const form = $form[0];
+
+                const formData = new FormData(form);
+                if (!$form.valid()) {
+                    $form.find(".validation-summary-errors").show();
+                }
+
+
+                //Frontend validation.
+                const errors = [];
+                const poDate = $('#PODate').val();
+                const expectedDate = $('#ExpectedDeliveryDate').val();
+                const vendorId = $('#vendorSelect').val();
+                const vendorContactId = $('#vendorContactSelect').val();
+                const statusId = $('#LKPPurchaseOrderStatusId').val();
+
+                if (!poDate) {
+                    errors.push("PO Date is required.");
+                }
+                if (!expectedDate) {
+                    errors.push("Expected Delivery Date is required.");
+                }
+                if (poDate && expectedDate && new Date(poDate) >= new Date(expectedDate)) {
+                    errors.push("Expected Delivery Date must be after PO Date.");
+                }
+                if (!vendorId) {
+                    errors.push("Vendor is required.");
+                }
+                if (!vendorContactId) {
+                    errors.push("Vendor Contact is required.");
+                }
+                if (filesArray.length === 0 && existingFiles.length === 0) {
+                    errors.push("At least one document must be uploaded.");
+                }
+                if (selectedProducts.size === 0) {
+                    errors.push("Select at least one product.");
+                } else {
+                    selectedProducts.forEach((data, id) => {
+                        if (!data.quantity || data.quantity <= 0) {
+                            errors.push(`Quantity must be greater than 0 for product ${productMap[id]}.`);
+                        }
+                        if (!data.price || data.price <= 0) {
+                            errors.push(`Price must be greater than 0 for product ${productMap[id]}.`);
+                        }
+                    });
+                }
+                if (!statusId) {
+                    errors.push("Purchase Order status is required.");
+                }
+                //Checks any valdiation error is there or not on Frontend Level.
+                if (errors.length > 0) {
+                    toastr.clear();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Errors',
+                        html: `<div style="text-align: left;padding: 10px 15px;border-left: 4px solid #e74c3c;background-color: #fcebea;color: #c0392b;font-size: 0.95rem;border-radius: 4px;">${errors.map(err => `<div style="margin-bottom: 6px;">&#10060; ${err}</div>`).join('')}</div>`,
+                        confirmButtonText: 'Retry',
+                        width: '34rem',
+                        customClass: {
+                            popup: 'swal2-validation-popup'
+                        }
+                    });
+                    return;
+                }
+
+
+
+                const existingLength = existingFiles.length;
+                filesArray.forEach((file, i) => {
+                    const actualIndex = existingLength + i;
+                    formData.append(`UploadedDocsList[${actualIndex}].File`, file);
+                    const noteValue = document.querySelector(`[name="UploadedDocsList[${actualIndex}].Notes"]`)?.value || '';
+                    formData.append(`UploadedDocsList[${actualIndex}].Notes`, noteValue);
+                    formData.append(`UploadedDocsList[${actualIndex}].DocumentFileName`, file.name);
+                });
+
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "positionClass": "toast-top-right",
+                    "preventDuplicates": true,
+                    "timeOut": "3000",
+                    "extendedTimeOut": "1000"
+                };
+                toastr.success("Working on Request !");
+                $.ajax({
+                    url: '@Url.Action("SavePurchaseOrder", "PurchaseOrder")',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        toastr.clear();
+                        if (res.success) {
+                            Swal.fire({
+                                title: 'Success!',
+                                text: res.message,
+                                icon: 'success',
+                                confirmButtonText: 'OK'
+                            }).then(() => {
+                                window.location.href = '@Url.Action("Index", "PurchaseOrder")';
+                            });
+                        } else {
+
+                            if (res.message) {
+                                toastr.error(res.message);
+                            }
+
+                            if (res.errors && Array.isArray(res.errors)) {
+                                res.errors.forEach(function (err) {
+                                    toastr.error(err);
+                                });
+                            }
+
+                            Swal.fire({
+                                title: 'Validation Failed!',
+                                text: res.message,
+                                icon: 'error',
+                                confirmButtonText: 'Retry'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: 'Error!',
+                            text: res.message,
+                            icon: 'error'
+                        });
+                    }
+                });
+            });
+
+            //To Detect Newly Added and removed Files.
+            fileInput.addEventListener('change', handleFileChange);
+            function handleFileChange() {
+                const newFiles = Array.from(fileInput.files);
+                filesArray.push(...newFiles);
+                const dataTransfer = new DataTransfer();
+                filesArray.forEach(f => dataTransfer.items.add(f));
+                fileInput.files = dataTransfer.files;
+                renderFileList();
+            }
+
+            //Render the Selected Files into the UI
+            function renderFileList() {
+                const fileTags = document.getElementById("fileTags");
+                fileTags.querySelectorAll('[data-type="new"]').forEach(el => el.remove());
+
+                const startIndex = existingFiles.length;
+
+                filesArray.forEach((file, i) => {
+                    const actualIndex = startIndex + i;
+                    const sizeInKB = (file.size / 1024).toFixed(1);
+                    const displaySize = sizeInKB > 1024 ? (sizeInKB / 1024).toFixed(1) + ' MB' : sizeInKB + ' KB';
+                    const blobUrl = URL.createObjectURL(file);
+
+                    const fileRow = document.createElement('div');
+                    fileRow.className = 'd-flex flex-column gap-1 bg-light border p-2 rounded';
+                    fileRow.setAttribute('data-type', 'new');
+
+                    const fileInfo = `
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex flex-column">
+                                <span class="fw-semibold">${file.name}</span>
+                                <small class="text-muted">${displaySize}</small>
+                            </div>
+                            <div class="d-flex gap-2 align-items-center">
+                                <a href="${blobUrl}" download="${file.name}" class="btn btn-sm btn-light p-1" title="Download"><i class="ti ti-file-download fs-5"></i></a>
+                                <button type="button" class="btn-close" aria-label="Remove" onclick="removeFile(${i})"></button>
+                            </div>
+                        </div>
+                    `;
+
+                    const noteInput = `
+                        <input type="text" class="form-control form-control-sm mt-1" placeholder="Document Note" name="UploadedDocsList[${actualIndex}].Notes" />
+                        <input type="hidden" name="UploadedDocsList[${actualIndex}].DocumentFileName" value="${file.name}" />
+                        <input type="hidden" name="UploadedDocsList[${actualIndex}].DocumentName" value="${file.name}" />`;
+
+                    fileRow.innerHTML = fileInfo + noteInput;
+                    fileTags.appendChild(fileRow);
+                });
+            }
+
+            //handles the Remove button Click 
+            window.removeFile = function (index) {
+                filesArray.splice(index, 1);
+                const dataTransfer = new DataTransfer();
+                filesArray.forEach(f => dataTransfer.items.add(f));
+                fileInput.files = dataTransfer.files;
+                renderFileList();
+            };
+
+
+            //Prevent the Prodcut Multiselet To close on Individua clicks.
+            $('#productSelect').select2({
+                closeOnSelect: false
+            });
+
+            function disableChoicePills() {
+                $('#productSelect option:disabled').each(function () {
+                    const val = $(this).val();
+                    const $pill = $(`.select2-selection__choice[title="${$(this).text()}"]`);
+
+                    $pill.find('.select2-selection__choice__remove').remove();
+
+                    $pill.css({
+                        'background-color': '#6c757d', 
+                        'color': '#ffffff',            
+                        'cursor': 'not-allowed',
+                        'border-color': '#6c757d'      
+                    });
+                });
+            }
+
+            disableChoicePills();
+
+            // DOM updates
+            $('#productSelect').on('select2:open select2:select select2:unselect', function () {
+                setTimeout(disableChoicePills, 10); 
+            });
+
+
+            //Initialziing the Multiselect Product List.
+            @foreach (var product in Model.ProductList)
+            {
+                <text>productMap[@product.ProductId] = "@product.ProductName";</text>
+            }
+            renderProductTable();
+
+
+            //On change event on the Product List.
+            $('#productSelect').on('change', function () {
+                const selected = ($(this).val() || []).map(String);
+                Array.from(selectedProducts.keys()).forEach(k => {
+                    if (!existingProductIds.includes(k) && !selected.includes(k)) {
+                        selectedProducts.delete(k);
+                    }
+                });
+
+                selected.forEach(id => {
+                    if (!selectedProducts.has(id)) {
+                        selectedProducts.set(id, { quantity: 1, price: 0 });
+                    }
+                });
+                renderProductTable();
+            });
+
+            $('button[type="reset"]').on('click', function () {
+                setTimeout(() => {
+                    $('#productSelect').val(null).trigger('change');
+                    selectedProducts.clear();
+                    renderProductTable();
+                    $('#PODate').val(new Date().toISOString().split('T')[0]);
+                    $('#invoiceYes, #invoiceNo').prop('checked', false);
+                    $('#vendorContactSelect').empty().append('<option value="">Select Contact</option>').prop('disabled', true);
+                    filesArray = [];
+                    fileInput.value = '';
+                    renderFileList();
+                }, 0);
+            });
+        });
+
+        //Function To render the selected and newly added products within the Product Tbale.
+        function renderProductTable() {
+            const tbody = $('#productTable tbody');
+            tbody.empty();
+            let index = 0;
+            selectedProducts.forEach((data, id) => {
+                const isReadonly = existingProductIds.includes(id);
+                const removeBtn = isReadonly ? '' : `<button class="btn btn-sm btn-danger remove-btn" data-id="${id}">❌</button>`;
+                const row = `
+                        <tr data-id="${id}">
+                            <td> ${productMap[id]}<input type="hidden" name="PurchaseOrderDetailsList[${index}].ProductId" value="${id}" /></td>
+                            <td><input type="number" min="1" value="${data.quantity}" class="form-control form-control-sm quantity" name="PurchaseOrderDetailsList[${index}].Quantity" data-id="${id}" /></td>
+                            <td> <input type="number" min="0" value="${data.price}" class="form-control form-control-sm price" name="PurchaseOrderDetailsList[${index}].Price" data-id="${id}" /></td>
+                            <td>${removeBtn}</td>
+                        </tr>
+                        `;
+                tbody.append(row);  
+                index++;
+            });
+        }
+
+        //For Handling the Change in the Quantity and Price Section within the Product Table
+        $(document).on('input', '.quantity, .price', function () {
+            const id = String($(this).data('id'));
+            const qty = parseFloat($(`.quantity[data-id="${id}"]`).val()) || 0;
+            const price = parseFloat($(`.price[data-id="${id}"]`).val()) || 0;
+            selectedProducts.set(id, { quantity: qty, price: price });
+        });
+
+        //For handling the Remove Event for the Product cell.
+        $(document).on('click', '.remove-btn', function () {
+            const id = String($(this).data('id'));
+            if (existingProductIds.includes(id)) return;
+            selectedProducts.delete(id);
+            const current = $('#productSelect').val() || [];
+            $('#productSelect').val(current.filter(v => v !== id.toString())).trigger('change');
+        });
+
+          @if (Model.PurchaseOrderId > 0 && Model.UploadedDocsList != null)
+           {
+               var i = 0;
+               foreach (var file in Model.UploadedDocsList)
+               {
+                   <text>
+                       existingFiles.push({
+                           fileName: '@file.DocumentFileName',
+                           documentName: '@file.DocumentName',
+                           note: '@file.Notes',
+                           index: @i
+                       });
+                   </text>
+                   i++;
+               }
+           }
+
+        //Fucntion To Render the Existing Files in the page Load.
+        function renderExistingFiles() {
+            if (!window.existingFiles || existingFiles.length === 0) return;
+            const fileTags = document.getElementById("fileTags");
+            existingFiles.forEach((file, index) => {
+                const fileRow = document.createElement('div');
+                fileRow.className = 'd-flex flex-column gap-1 bg-light border p-2 rounded';
+                const fileInfo = `
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex flex-column">
+                                    <span class="fw-semibold">${file.documentName}</span>
+                                    <small class="text-muted">Existing file</small>
+                                </div>
+                                <div class="d-flex gap-2 align-items-center">
+                                     <a href="@Url.Action("DownloadFile", "PurchaseOrder")?filePath=${encodeURIComponent(file.fileName)}&fileName=${encodeURIComponent(file.documentName)}&purchaseOrderId=${@Model.PurchaseOrderId}"
+                                       class="btn btn-sm btn-light p-1" title="Download">
+                                        <i class="ti ti-file-download fs-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                const noteInput = `
+                            <input type="text" class="form-control form-control-sm mt-1" value="${file.note}" placeholder="Document Note" name="UploadedDocsList[${index}].Notes" />
+                            <input type="hidden" name="UploadedDocsList[${index}].DocumentFileName" value="${file.fileName}" />
+                            <input type="hidden" name="UploadedDocsList[${index}].DocumentName" value="${file.documentName}" />
+                        `;
+                fileRow.innerHTML = fileInfo + noteInput;
+                fileTags.appendChild(fileRow);
+            });
+        }
+
+        $(function () {
+            var $dropdown = $("#LKPPurchaseOrderStatusId");
+            var lockedStatusIds = ["3", "4", "7"];
+            if (lockedStatusIds.includes($dropdown.val())) {
+                $dropdown.on("mousedown click keydown focus", function (e) {
+                    e.preventDefault();
+                    $(this).blur();
+                }).css({
+                    "pointer-events": "none",   
+                    "background-color": "#e9ecef"
+                });
+            }
+        });
+
+        @if (Model.PurchaseOrderDetailsList != null)
+        {
+            foreach (var item in Model.PurchaseOrderDetailsList)
+            {
+                @Html.Raw($"existingProductIds.push('{item.ProductId}');")
+                @Html.Raw($"selectedProducts.set('{item.ProductId}', {{ quantity: {item.Quantity}, price: {item.Price} }});")
+            }
+        }
+    </script>
+}
+

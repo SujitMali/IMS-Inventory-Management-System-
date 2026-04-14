@@ -1,0 +1,53 @@
+# =========================
+# Visual Studio / IDE
+# =========================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Build folders
+# =========================
+bin/
+obj/
+
+# =========================
+# Logs
+# =========================
+*.log
+LogFile.txt
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# NuGet (optional)
+# =========================
+packages/
+
+# =========================
+# IIS / Local config
+# =========================
+*.vsconfig
+applicationhost.config
+
+# =========================
+# Temp / Cache
+# =========================
+*.cache
+*.tmp
+*.temp
+
+# =========================
+# Security (optional later)
+# =========================
+*.pfx
+*.publishsettings
+
+# User uploaded files
+InventoryManagementSystem/Uploads/

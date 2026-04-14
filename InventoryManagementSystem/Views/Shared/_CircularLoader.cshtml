@@ -1,0 +1,421 @@
+﻿@*<div id="circularLoader" style="display: none;">
+    <div class="loader-wrapper">
+        <svg class="progress-ring" width="120" height="120">
+            <defs>
+                <linearGradient id="gradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#007bff" />
+                    <stop offset="100%" stop-color="#00c6ff" />
+                </linearGradient>
+            </defs>
+            <circle class="progress-ring__background" stroke="#eee" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" />
+            <circle class="progress-ring__circle" stroke="url(#gradientStroke)" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" />
+        </svg>
+        <div id="loaderPercentage">0%</div>
+    </div>
+</div>
+
+<style>
+    #circularLoader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.92);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        animation: fadeIn 0.4s ease-in;
+    }
+
+    .loader-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+    }
+
+    #loaderPercentage {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #007bff;
+        animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .progress-ring {
+        transform: rotate(-90deg);
+    }
+
+    .progress-ring__circle,
+    .progress-ring__background {
+        stroke-dasharray: 326;
+        stroke-dashoffset: 326;
+        transition: stroke-dashoffset 0.6s ease-out;
+        transform-origin: center;
+    }
+
+    .progress-ring__background {
+        stroke-dashoffset: 0;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 0.85;
+        }
+
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+
+<script>
+    const loader = document.getElementById("circularLoader");
+    const circle = document.querySelector(".progress-ring__circle");
+    const percentageText = document.getElementById("loaderPercentage");
+
+    function showLoader() {
+        loader.style.display = 'flex';
+
+        let percent = 0;
+        let radius = 52;
+        let circumference = 2 * Math.PI * radius;
+
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = circumference;
+
+        const interval = setInterval(() => {
+            percent++;
+            let offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            percentageText.textContent = percent + '%';
+
+            if (percent >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    hideLoader();
+                }, 500);
+            }
+        }, 18); // ~1.8 seconds total
+    }
+
+    function hideLoader() {
+        loader.style.display = 'none';
+        percentageText.textContent = '0%';
+        circle.style.strokeDashoffset = 326; // reset
+    }
+    showLoader();
+</script>*@
+
+
+@*<script>
+        function showCircularLoader() {
+            $('#circularLoader').fadeIn(200);
+            let percent = 0;
+            let radius = 52;
+            let circumference = 2 * Math.PI * radius;
+            let circle = document.querySelector('.progress-ring__circle');
+
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = circumference;
+
+            let interval = setInterval(function () {
+                percent++;
+                let offset = circumference - (percent / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+                $('#loaderPercentage').text(percent + '%');
+
+                if (percent >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        $('#circularLoader').fadeOut(400);
+                    }, 500);
+                }
+            }, 18);
+        }
+    </script>*@
+
+
+
+
+
+
+
+@*<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lottie Overlay Loader</title>
+
+        <script src=@Html.Raw("\"https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js\"") type="module"></script>
+
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: sans-serif;
+            }
+
+            #loaderOverlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background-color: #f3f0f7;
+                z-index: 9999;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+            }
+
+                #loaderOverlay.fade-out {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+            dotlottie-wc {
+                width: 280px;
+                height: 280px;
+            }
+
+            #percentageText {
+                font-size: 1.5rem;
+                font-weight: bold;
+                margin-top: -40px;
+                color: #444;
+                position: absolute;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div id="loaderOverlay">
+            <dotlottie-wc src="https://lottie.host/fb93450b-cb59-4a41-9edd-353f1a195ab1/qDwwOuuumL.lottie"
+                          autoplay
+                          loop
+                          speed="1">
+            </dotlottie-wc>
+            <div id="percentageText" style="position: static; margin-top: 20px;">0%</div>
+        </div>
+
+        <script>
+            // Simulate loading percentage
+            let percentage = 0;
+            const percentText = document.getElementById("percentageText");
+            const interval = setInterval(() => {
+                if (percentage >= 100) {
+                    clearInterval(interval);
+                    document.getElementById("loaderOverlay").classList.add("fade-out");
+                } else {
+                    percentage += 2; // simulate loading speed
+                    percentText.textContent = percentage + "%";
+                }
+            }, 50);
+        </script>
+
+    </body>
+    </html>*@
+
+
+
+
+
+@*<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lottie Overlay Loader</title>
+
+        <script src=@Html.Raw("\"https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js\"") type="module"></script>
+
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: sans-serif;
+            }
+
+            #loaderOverlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                /*background-color: #f3f0f7;*/
+                backdrop-filter: blur(2px);
+                z-index: 9999;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+            }
+
+                #loaderOverlay.fade-out {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+            dotlottie-wc {
+                width: 280px;
+                height: 280px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div id="loaderOverlay">
+            <dotlottie-wc src="https://lottie.host/fb93450b-cb59-4a41-9edd-353f1a195ab1/qDwwOuuumL.lottie"
+                          autoplay
+                          loop
+                          speed="1">
+            </dotlottie-wc>
+        </div>
+
+        <script>
+            const loader = document.getElementById("loaderOverlay");
+
+            function showLoader() {
+                loader.classList.remove("fade-out");
+            }
+
+            function hideLoader() {
+                loader.classList.add("fade-out");
+            }
+
+            setTimeout(() => {
+                hideLoader();
+            }, 2500);
+        </script>
+
+    </body>
+    </html>*@
+
+
+
+
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lottie Overlay Loader</title>
+
+        <script src=@Html.Raw("\"https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js\"") type="module"></script>
+
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: sans-serif;
+            }
+
+            #loaderOverlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                /* backdrop-filter: blur(3px);*/
+                /*background-color: rgba(243, 240, 247, 0.2);*/ /* faint tint */
+                background-color: rgba(0, 0, 0, 0.3);
+                z-index: 9999;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+            }
+
+                #loaderOverlay.fade-out {
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+            .loader-circle-bg {
+                width: 300px;
+                height: 300px;
+                background-color: #fff;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            dotlottie-wc {
+                width: 180px;
+                height: 180px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div id="loaderOverlay">
+            <div class="loader-circle-bg">
+                <dotlottie-wc src="https://lottie.host/fb93450b-cb59-4a41-9edd-353f1a195ab1/qDwwOuuumL.lottie"
+                              autoplay
+                              loop
+                              speed="1">
+                </dotlottie-wc>
+            </div>
+        </div>
+
+        <script>
+            const loader = document.getElementById("loaderOverlay");
+
+            function showLoader() {
+                loader.classList.remove("fade-out");
+            }
+
+            function hideLoader() {
+                loader.classList.add("fade-out");
+            }
+
+            // Simulate page load delay
+            setTimeout(() => {
+                hideLoader();
+            }, 2500);
+        </script>
+
+    </body>
+    </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

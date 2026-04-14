@@ -1,0 +1,265 @@
+﻿@model InventoryManagementSystemClassLibrary.Model.PurchaseOrderModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Purchase Orders List</title>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+
+        .select2-container--default .select2-selection--single,
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #dee2e6 !important;
+            border-radius: 4px !important;
+            padding: 5px;
+            min-height: 38px;
+            background-color: #fff;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow {
+                top: 50%;
+                transform: translateY(-50%);
+                position: absolute;
+                right: 10px;
+            }
+
+        .select2-selection__choice {
+            background-color: #5D87FF !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 999px !important;
+            padding: 3px 10px !important;
+            margin: 2px 5px !important;
+            font-size: 12px !important;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+            color: white !important;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 6px 0 0 !important;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 0 4px;
+        }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0 text-primary">
+            View Purchase Orders
+        </h3>
+    </div>
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "px-3 mb-4" }))
+    {
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label"><i class="ti ti-calendar-event me-1"></i>From</label>
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label"><i class="ti ti-calendar-event me-1"></i>To</label>
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label"><i class="ti ti-user-search me-1"></i>Vendor Name</label>
+                @Html.TextBoxFor(m => m.VendorName, new { @class = "form-control", placeholder = "Enter Vendor Name..." })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">
+                    <i class="ti ti-package me-1"></i>Product Category
+                </label>
+                @Html.DropDownListFor(m => m.CategoryId,
+                    new SelectList(Model.ProductCategoryList, "LKPProductCategoryId", "ProductCategory", Model.CategoryId),
+                    "Choose Category..",
+                    new { @class = "form-select select2" })
+            </div>
+
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <label class="form-label"><i class="ti ti-list-check me-1"></i>Products</label>
+                @Html.ListBoxFor(m => m.ProductIdList,
+                    new MultiSelectList(Model.ProductList, "ProductId", "ProductName", Model.ProductIdList),
+                    new { @class = "select2", multiple = "multiple", style = "width: 100%" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label"><i class="ti ti-checklist me-1"></i>Order Status</label>
+                @Html.ListBoxFor(m => m.PurchaseOrderStatusIdList,
+                    new MultiSelectList(Model.PurchaseOrderStatusList, "LKPPurchaseOrderStatusId", "PurchaseOrderStatus", Model.PurchaseOrderStatusIdList),
+                    new { @class = "form-select select2", multiple = "multiple", style = "width: 100%" })
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary me-2">Apply Filters</button>
+                <button type="button" class="btn btn-outline-danger" id="resetFiltersBtn">Reset</button>
+            </div>
+        </div>
+
+        <div class="row mt-2 mb-2 d-flex justify-content-end">
+            <div class="form-check form-switch col-12 d-flex justify-content-end">
+                <input class="form-check-input" type="checkbox" id="editModeToggle">
+                <label class="form-check-label ms-2" for="editModeToggle">Edit Mode</label>
+            </div>
+        </div>
+
+        @Html.HiddenFor(m => m.PageNumber, new { id = "PageNumber" })
+        @Html.HiddenFor(m => m.PageSize, new { id = "HiddenPageSize" })
+        @Html.HiddenFor(m => m.SortColumn, new { id = "SortColumn" })
+        @Html.HiddenFor(m => m.SortDirection, new { id = "SortDirection" })
+    }
+
+
+    <div id="po-table-container">
+        @Html.Partial("_PurchaseOrderTable", new InventoryManagementSystemClassLibrary.Model.PurchaseOrderModel())
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+    <script>
+    $(document).ready(function () {
+
+        const $form = $("form");
+        const $pageSizeDropdown = $("#pageSize");
+
+        // Initialize Select2
+        $('.select2').select2({
+            placeholder: "Select...",
+            allowClear: true,
+            closeOnSelect: false,
+            width : '100%',
+        });
+
+
+        $(document).on('click', '.more-link', function (e) {
+            e.preventDefault();
+            const target = $(this).data('target');
+            if (target) {
+                const collapseEl = document.querySelector(target);
+                bootstrap.Collapse.getOrCreateInstance(collapseEl).toggle();
+            }
+        });
+
+
+        $("#resetFiltersBtn").on("click", function () {
+            $("input[name='StartDate']").val('');
+            $("input[name='EndDate']").val('');
+            $("input[name='VendorName']").val('');
+            $("select[name='CategoryId']").val('');
+
+            $(".select2").val(null).trigger("change");
+            $("#PageNumber").val(1);
+            $("#HiddenPageSize").val(10);
+            loadMyPurchaseOrderTable(1, 10);
+        });
+
+
+        $form.on("submit", function (e) {
+            e.preventDefault();
+            loadMyPurchaseOrderTable(1, $("#HiddenPageSize").val());
+        });
+
+
+        $(document).on("click", ".page-link", function (e) {
+            e.preventDefault();
+            const clicked = $(this).data("page");
+            let page = parseInt($("#PageNumber").val());
+            if (clicked === 'prev') page = Math.max(page - 1, 1);
+            else if (clicked === 'next') page += 1;
+            else page = clicked;
+
+            const size = $pageSizeDropdown.val() || $("#HiddenPageSize").val();
+            loadMyPurchaseOrderTable(page, size);
+        });
+
+
+        $(document).on("change", "#pageSize", function () {
+            debugger;
+            console.log($(this).val());
+            loadMyPurchaseOrderTable(1, $(this).val());
+        });
+
+        $(document).on("click", ".sortable", function () {
+            const sortColumnName = $(this).data("sort");
+            const currentColumnName = $("#SortColumn").val();
+            const currentDirectionName = $("#SortDirection").val();
+
+            let newDirectionName = (sortColumnName === currentColumnName && currentDirectionName === "ASC") ? "DESC" : "ASC";
+            $("#SortColumn").val(sortColumnName);
+            $("#SortDirection").val(newDirectionName);
+            const pageSize = $('#pageSize').val();
+            console.log(pageSize);
+            loadMyPurchaseOrderTable(1, pageSize);
+        });
+
+
+        $(document).on('change', '#editModeToggle', function () {
+            $('.edit-actions').toggleClass('d-none', !this.checked);
+        });
+
+
+        // Initial load
+        loadMyPurchaseOrderTable(1, $("#HiddenPageSize").val());
+
+        //main Function
+        function loadMyPurchaseOrderTable(pageNum, pageSize) {
+            $("#PageNumber").val(pageNum);
+            $("#HiddenPageSize").val(pageSize);
+            console.log($form.serialize());
+
+            $.ajax({
+                url: '@Url.Action("GetPurchaseOrderList", "PurchaseOrder")',
+                type: 'POST',
+                data: $form.serialize(),
+                success: function (result) {
+                    $("#po-table-container").html(result);
+                    document.querySelectorAll('.collapse').forEach(function (el) {
+                        new bootstrap.Collapse(el, { toggle: false });
+                    });
+
+                    if ($('#editModeToggle').is(':checked')) {
+                        $('.edit-actions').removeClass('d-none');
+                    }
+
+                },
+                error: function () {
+                    alert("Error fetching purchase orders.");
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
+
+

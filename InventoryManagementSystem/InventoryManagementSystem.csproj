@@ -1,0 +1,1495 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B06E5BEA-12F4-4932-93DD-8CC4C23F6770}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>InventoryManagementSystem</RootNamespace>
+    <AssemblyName>InventoryManagementSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin">
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\PurchaseOrderController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Filters\JwtAuthenticateAttribute.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\css\icons\tabler-icons\fonts\tabler-icons.svg" />
+    <Content Include="assets\css\icons\tabler-icons\tabler-icons.css" />
+    <Content Include="assets\css\styles.min.css" />
+    <Content Include="assets\images\backgrounds\rocket.png" />
+    <Content Include="assets\images\backgrounds\imss.jpg" />
+    <Content Include="assets\images\logos\favicon.png" />
+    <Content Include="assets\images\logos\logo-adminmart.svg" />
+    <Content Include="assets\images\logos\logo.svg" />
+    <Content Include="assets\images\products\s1.jpg" />
+    <Content Include="assets\images\products\s11.jpg" />
+    <Content Include="assets\images\products\s4.jpg" />
+    <Content Include="assets\images\products\s5.jpg" />
+    <Content Include="assets\images\products\s7.jpg" />
+    <Content Include="assets\images\profile\user-1.jpg" />
+    <Content Include="assets\images\profile\user-2.jpg" />
+    <Content Include="assets\images\profile\user-3.jpg" />
+    <Content Include="assets\images\profile\user-4.jpg" />
+    <Content Include="assets\images\profile\user-5.jpg" />
+    <Content Include="assets\images\profile\user-6.jpg" />
+    <Content Include="assets\images\profile\user-7.jpg" />
+    <Content Include="assets\images\svgs\angular-cat-icon.svg" />
+    <Content Include="assets\images\svgs\bt-cat-icon.svg" />
+    <Content Include="assets\images\svgs\next-cat-icon.svg" />
+    <Content Include="assets\images\svgs\nuxt-cat-icon.svg" />
+    <Content Include="assets\images\svgs\react-cat-icon.svg" />
+    <Content Include="assets\images\svgs\tailwindcss.svg" />
+    <Content Include="assets\images\svgs\vue-cat-icon.svg" />
+    <Content Include="assets\js\app.min.js" />
+    <Content Include="assets\js\dashboard.js" />
+    <Content Include="assets\js\sidebarmenu.js" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.amd.js" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.common.js" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.css" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.esm.js" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.js" />
+    <Content Include="assets\libs\apexcharts\dist\apexcharts.min.js" />
+    <Content Include="assets\libs\apexcharts\src\apexcharts.js" />
+    <Content Include="assets\libs\apexcharts\src\assets\apexcharts.css" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-camera.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-home.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-menu.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-minus-square.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-minus.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-pan-hand.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-pan.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-plus-square.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-plus.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-refresh.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-reset.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-select.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-select1.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-zoom-in.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-zoom-out.svg" />
+    <Content Include="assets\libs\apexcharts\src\assets\ico-zoom.svg" />
+    <Content Include="assets\libs\apexcharts\src\charts\Bar.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\BarStacked.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\BoxCandleStick.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\common\bar\DataLabels.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\common\bar\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\common\circle\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\common\line\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\common\treemap\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\HeatMap.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Line.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Pie.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Radar.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Radial.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\RangeBar.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Scatter.js" />
+    <Content Include="assets\libs\apexcharts\src\charts\Treemap.js" />
+    <Content Include="assets\libs\apexcharts\src\libs\monotone-cubic.js" />
+    <Content Include="assets\libs\apexcharts\src\libs\Treemap-squared.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Animations.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\annotations\Annotations.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\annotations\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\annotations\PointsAnnotations.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\annotations\XAxisAnnotations.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\annotations\YAxisAnnotations.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\axes\Axes.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\axes\AxesUtils.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\axes\Grid.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\axes\XAxis.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\axes\YAxis.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Base.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Core.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\CoreUtils.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Crosshairs.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Data.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\DataLabels.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\dimensions\Dimensions.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\dimensions\Grid.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\dimensions\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\dimensions\XAxis.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\dimensions\YAxis.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Events.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Exports.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Fill.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Filters.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Formatters.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Graphics.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\helpers\Destroy.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\helpers\InitCtxVariables.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\helpers\Localization.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\helpers\UpdateHelpers.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\legend\Helpers.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\legend\Legend.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Markers.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Range.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Responsive.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Scales.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Series.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\settings\Config.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\settings\Defaults.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\settings\Globals.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\settings\Options.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Theme.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\TimeScale.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\TitleSubtitle.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\Toolbar.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\AxesTooltip.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Intersect.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Labels.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Marker.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Position.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Tooltip.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\Utils.js" />
+    <Content Include="assets\libs\apexcharts\src\modules\ZoomPanSelection.js" />
+    <Content Include="assets\libs\apexcharts\src\svgjs\svg.js" />
+    <Content Include="assets\libs\apexcharts\src\utils\DateTime.js" />
+    <Content Include="assets\libs\apexcharts\src\utils\Resize.js" />
+    <Content Include="assets\libs\apexcharts\src\utils\Utils.js" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.rtl.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.rtl.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.rtl.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.rtl.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.rtl.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.rtl.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.rtl.css" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.rtl.min.css" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.bundle.js" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.bundle.min.js" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.esm.js" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.esm.min.js" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.js" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.min.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\alert.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\base-component.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\button.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\carousel.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\collapse.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\data.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\event-handler.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\manipulator.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\selector-engine.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\dropdown.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\modal.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\offcanvas.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\popover.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\scrollspy.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\tab.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\toast.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\tooltip.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\backdrop.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\component-functions.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\config.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\focustrap.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\index.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\sanitizer.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\scrollbar.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\swipe.js" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\template-factory.js" />
+    <Content Include="assets\libs\bootstrap\js\index.esm.js" />
+    <Content Include="assets\libs\bootstrap\js\index.umd.js" />
+    <Content Include="assets\libs\bootstrap\js\src\alert.js" />
+    <Content Include="assets\libs\bootstrap\js\src\base-component.js" />
+    <Content Include="assets\libs\bootstrap\js\src\button.js" />
+    <Content Include="assets\libs\bootstrap\js\src\carousel.js" />
+    <Content Include="assets\libs\bootstrap\js\src\collapse.js" />
+    <Content Include="assets\libs\bootstrap\js\src\dom\data.js" />
+    <Content Include="assets\libs\bootstrap\js\src\dom\event-handler.js" />
+    <Content Include="assets\libs\bootstrap\js\src\dom\manipulator.js" />
+    <Content Include="assets\libs\bootstrap\js\src\dom\selector-engine.js" />
+    <Content Include="assets\libs\bootstrap\js\src\dropdown.js" />
+    <Content Include="assets\libs\bootstrap\js\src\modal.js" />
+    <Content Include="assets\libs\bootstrap\js\src\offcanvas.js" />
+    <Content Include="assets\libs\bootstrap\js\src\popover.js" />
+    <Content Include="assets\libs\bootstrap\js\src\scrollspy.js" />
+    <Content Include="assets\libs\bootstrap\js\src\tab.js" />
+    <Content Include="assets\libs\bootstrap\js\src\toast.js" />
+    <Content Include="assets\libs\bootstrap\js\src\tooltip.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\backdrop.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\component-functions.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\config.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\focustrap.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\index.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\sanitizer.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\scrollbar.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\swipe.js" />
+    <Content Include="assets\libs\bootstrap\js\src\util\template-factory.js" />
+    <Content Include="assets\libs\jquery\AUTHORS.txt" />
+    <Content Include="assets\libs\jquery\dist\jquery.js" />
+    <Content Include="assets\libs\jquery\dist\jquery.min.js" />
+    <Content Include="assets\libs\jquery\dist\jquery.slim.js" />
+    <Content Include="assets\libs\jquery\dist\jquery.slim.min.js" />
+    <Content Include="assets\libs\jquery\LICENSE.txt" />
+    <Content Include="assets\libs\jquery\src\ajax.js" />
+    <Content Include="assets\libs\jquery\src\ajax\jsonp.js" />
+    <Content Include="assets\libs\jquery\src\ajax\load.js" />
+    <Content Include="assets\libs\jquery\src\ajax\script.js" />
+    <Content Include="assets\libs\jquery\src\ajax\var\location.js" />
+    <Content Include="assets\libs\jquery\src\ajax\var\nonce.js" />
+    <Content Include="assets\libs\jquery\src\ajax\var\rquery.js" />
+    <Content Include="assets\libs\jquery\src\ajax\xhr.js" />
+    <Content Include="assets\libs\jquery\src\attributes.js" />
+    <Content Include="assets\libs\jquery\src\attributes\attr.js" />
+    <Content Include="assets\libs\jquery\src\attributes\classes.js" />
+    <Content Include="assets\libs\jquery\src\attributes\prop.js" />
+    <Content Include="assets\libs\jquery\src\attributes\support.js" />
+    <Content Include="assets\libs\jquery\src\attributes\val.js" />
+    <Content Include="assets\libs\jquery\src\callbacks.js" />
+    <Content Include="assets\libs\jquery\src\core.js" />
+    <Content Include="assets\libs\jquery\src\core\access.js" />
+    <Content Include="assets\libs\jquery\src\core\camelCase.js" />
+    <Content Include="assets\libs\jquery\src\core\DOMEval.js" />
+    <Content Include="assets\libs\jquery\src\core\init.js" />
+    <Content Include="assets\libs\jquery\src\core\isAttached.js" />
+    <Content Include="assets\libs\jquery\src\core\nodeName.js" />
+    <Content Include="assets\libs\jquery\src\core\parseHTML.js" />
+    <Content Include="assets\libs\jquery\src\core\parseXML.js" />
+    <Content Include="assets\libs\jquery\src\core\ready-no-deferred.js" />
+    <Content Include="assets\libs\jquery\src\core\ready.js" />
+    <Content Include="assets\libs\jquery\src\core\readyException.js" />
+    <Content Include="assets\libs\jquery\src\core\stripAndCollapse.js" />
+    <Content Include="assets\libs\jquery\src\core\support.js" />
+    <Content Include="assets\libs\jquery\src\core\toType.js" />
+    <Content Include="assets\libs\jquery\src\core\var\rhtml.js" />
+    <Content Include="assets\libs\jquery\src\core\var\rsingleTag.js" />
+    <Content Include="assets\libs\jquery\src\css.js" />
+    <Content Include="assets\libs\jquery\src\css\addGetHookIf.js" />
+    <Content Include="assets\libs\jquery\src\css\adjustCSS.js" />
+    <Content Include="assets\libs\jquery\src\css\curCSS.js" />
+    <Content Include="assets\libs\jquery\src\css\finalPropName.js" />
+    <Content Include="assets\libs\jquery\src\css\hiddenVisibleSelectors.js" />
+    <Content Include="assets\libs\jquery\src\css\showHide.js" />
+    <Content Include="assets\libs\jquery\src\css\support.js" />
+    <Content Include="assets\libs\jquery\src\css\var\cssExpand.js" />
+    <Content Include="assets\libs\jquery\src\css\var\getStyles.js" />
+    <Content Include="assets\libs\jquery\src\css\var\isHiddenWithinTree.js" />
+    <Content Include="assets\libs\jquery\src\css\var\rboxStyle.js" />
+    <Content Include="assets\libs\jquery\src\css\var\rcustomProp.js" />
+    <Content Include="assets\libs\jquery\src\css\var\rnumnonpx.js" />
+    <Content Include="assets\libs\jquery\src\css\var\swap.js" />
+    <Content Include="assets\libs\jquery\src\data.js" />
+    <Content Include="assets\libs\jquery\src\data\Data.js" />
+    <Content Include="assets\libs\jquery\src\data\var\acceptData.js" />
+    <Content Include="assets\libs\jquery\src\data\var\dataPriv.js" />
+    <Content Include="assets\libs\jquery\src\data\var\dataUser.js" />
+    <Content Include="assets\libs\jquery\src\deferred.js" />
+    <Content Include="assets\libs\jquery\src\deferred\exceptionHook.js" />
+    <Content Include="assets\libs\jquery\src\deprecated.js" />
+    <Content Include="assets\libs\jquery\src\deprecated\ajax-event-alias.js" />
+    <Content Include="assets\libs\jquery\src\deprecated\event.js" />
+    <Content Include="assets\libs\jquery\src\dimensions.js" />
+    <Content Include="assets\libs\jquery\src\effects.js" />
+    <Content Include="assets\libs\jquery\src\effects\animatedSelector.js" />
+    <Content Include="assets\libs\jquery\src\effects\Tween.js" />
+    <Content Include="assets\libs\jquery\src\event.js" />
+    <Content Include="assets\libs\jquery\src\event\trigger.js" />
+    <Content Include="assets\libs\jquery\src\exports\amd.js" />
+    <Content Include="assets\libs\jquery\src\exports\global.js" />
+    <Content Include="assets\libs\jquery\src\jquery.js" />
+    <Content Include="assets\libs\jquery\src\manipulation.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\buildFragment.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\getAll.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\setGlobalEval.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\support.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\var\rscriptType.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\var\rtagName.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\wrapMap.js" />
+    <Content Include="assets\libs\jquery\src\manipulation\_evalUrl.js" />
+    <Content Include="assets\libs\jquery\src\offset.js" />
+    <Content Include="assets\libs\jquery\src\queue.js" />
+    <Content Include="assets\libs\jquery\src\queue\delay.js" />
+    <Content Include="assets\libs\jquery\src\selector-native.js" />
+    <Content Include="assets\libs\jquery\src\selector.js" />
+    <Content Include="assets\libs\jquery\src\selector\contains.js" />
+    <Content Include="assets\libs\jquery\src\selector\escapeSelector.js" />
+    <Content Include="assets\libs\jquery\src\serialize.js" />
+    <Content Include="assets\libs\jquery\src\traversing.js" />
+    <Content Include="assets\libs\jquery\src\traversing\findFilter.js" />
+    <Content Include="assets\libs\jquery\src\traversing\var\dir.js" />
+    <Content Include="assets\libs\jquery\src\traversing\var\rneedsContext.js" />
+    <Content Include="assets\libs\jquery\src\traversing\var\siblings.js" />
+    <Content Include="assets\libs\jquery\src\var\arr.js" />
+    <Content Include="assets\libs\jquery\src\var\class2type.js" />
+    <Content Include="assets\libs\jquery\src\var\document.js" />
+    <Content Include="assets\libs\jquery\src\var\documentElement.js" />
+    <Content Include="assets\libs\jquery\src\var\flat.js" />
+    <Content Include="assets\libs\jquery\src\var\fnToString.js" />
+    <Content Include="assets\libs\jquery\src\var\getProto.js" />
+    <Content Include="assets\libs\jquery\src\var\hasOwn.js" />
+    <Content Include="assets\libs\jquery\src\var\indexOf.js" />
+    <Content Include="assets\libs\jquery\src\var\isFunction.js" />
+    <Content Include="assets\libs\jquery\src\var\isWindow.js" />
+    <Content Include="assets\libs\jquery\src\var\ObjectFunctionString.js" />
+    <Content Include="assets\libs\jquery\src\var\pnum.js" />
+    <Content Include="assets\libs\jquery\src\var\pop.js" />
+    <Content Include="assets\libs\jquery\src\var\push.js" />
+    <Content Include="assets\libs\jquery\src\var\rcheckableType.js" />
+    <Content Include="assets\libs\jquery\src\var\rcssNum.js" />
+    <Content Include="assets\libs\jquery\src\var\rnothtmlwhite.js" />
+    <Content Include="assets\libs\jquery\src\var\rtrimCSS.js" />
+    <Content Include="assets\libs\jquery\src\var\slice.js" />
+    <Content Include="assets\libs\jquery\src\var\sort.js" />
+    <Content Include="assets\libs\jquery\src\var\splice.js" />
+    <Content Include="assets\libs\jquery\src\var\support.js" />
+    <Content Include="assets\libs\jquery\src\var\toString.js" />
+    <Content Include="assets\libs\jquery\src\var\whitespace.js" />
+    <Content Include="assets\libs\jquery\src\wrap.js" />
+    <Content Include="assets\libs\simplebar\dist\simplebar-core.esm.js" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.css" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.esm.js" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.js" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.min.css" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.min.js" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.umd.js" />
+    <Content Include="assets\libs\simplebar\src\helpers.js" />
+    <Content Include="assets\libs\simplebar\src\index.js" />
+    <Content Include="assets\libs\simplebar\src\scrollbar-width.js" />
+    <Content Include="assets\libs\simplebar\src\simplebar.css" />
+    <Content Include="assets\libs\simplebar\src\simplebar.js" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\LogFile.txt" />
+    <Content Include="Content\simplebar.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\styles.min.css" />
+    <Content Include="Content\icons\tabler-icons.css" />
+    <Content Include="css\icons\tabler-icons\fonts\tabler-icons.svg" />
+    <Content Include="css\icons\tabler-icons\tabler-icons.css" />
+    <Content Include="css\styles.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\styles.min.css.map" />
+    <Content Include="libs\apexcharts\dist\apexcharts.amd.js" />
+    <Content Include="libs\apexcharts\dist\apexcharts.common.js" />
+    <Content Include="libs\apexcharts\dist\apexcharts.css" />
+    <Content Include="libs\apexcharts\dist\apexcharts.esm.js" />
+    <Content Include="libs\apexcharts\dist\apexcharts.js" />
+    <Content Include="libs\apexcharts\dist\apexcharts.min.js" />
+    <Content Include="libs\apexcharts\src\apexcharts.js" />
+    <Content Include="libs\apexcharts\src\assets\apexcharts.css" />
+    <Content Include="libs\apexcharts\src\assets\ico-camera.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-home.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-menu.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-minus-square.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-minus.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-pan-hand.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-pan.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-plus-square.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-plus.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-refresh.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-reset.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-select.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-select1.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-zoom-in.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-zoom-out.svg" />
+    <Content Include="libs\apexcharts\src\assets\ico-zoom.svg" />
+    <Content Include="libs\apexcharts\src\charts\Bar.js" />
+    <Content Include="libs\apexcharts\src\charts\BarStacked.js" />
+    <Content Include="libs\apexcharts\src\charts\BoxCandleStick.js" />
+    <Content Include="libs\apexcharts\src\charts\common\bar\DataLabels.js" />
+    <Content Include="libs\apexcharts\src\charts\common\bar\Helpers.js" />
+    <Content Include="libs\apexcharts\src\charts\common\circle\Helpers.js" />
+    <Content Include="libs\apexcharts\src\charts\common\line\Helpers.js" />
+    <Content Include="libs\apexcharts\src\charts\common\treemap\Helpers.js" />
+    <Content Include="libs\apexcharts\src\charts\HeatMap.js" />
+    <Content Include="libs\apexcharts\src\charts\Line.js" />
+    <Content Include="libs\apexcharts\src\charts\Pie.js" />
+    <Content Include="libs\apexcharts\src\charts\Radar.js" />
+    <Content Include="libs\apexcharts\src\charts\Radial.js" />
+    <Content Include="libs\apexcharts\src\charts\RangeBar.js" />
+    <Content Include="libs\apexcharts\src\charts\Scatter.js" />
+    <Content Include="libs\apexcharts\src\charts\Treemap.js" />
+    <Content Include="libs\apexcharts\src\libs\monotone-cubic.js" />
+    <Content Include="libs\apexcharts\src\libs\Treemap-squared.js" />
+    <Content Include="libs\apexcharts\src\modules\Animations.js" />
+    <Content Include="libs\apexcharts\src\modules\annotations\Annotations.js" />
+    <Content Include="libs\apexcharts\src\modules\annotations\Helpers.js" />
+    <Content Include="libs\apexcharts\src\modules\annotations\PointsAnnotations.js" />
+    <Content Include="libs\apexcharts\src\modules\annotations\XAxisAnnotations.js" />
+    <Content Include="libs\apexcharts\src\modules\annotations\YAxisAnnotations.js" />
+    <Content Include="libs\apexcharts\src\modules\axes\Axes.js" />
+    <Content Include="libs\apexcharts\src\modules\axes\AxesUtils.js" />
+    <Content Include="libs\apexcharts\src\modules\axes\Grid.js" />
+    <Content Include="libs\apexcharts\src\modules\axes\XAxis.js" />
+    <Content Include="libs\apexcharts\src\modules\axes\YAxis.js" />
+    <Content Include="libs\apexcharts\src\modules\Base.js" />
+    <Content Include="libs\apexcharts\src\modules\Core.js" />
+    <Content Include="libs\apexcharts\src\modules\CoreUtils.js" />
+    <Content Include="libs\apexcharts\src\modules\Crosshairs.js" />
+    <Content Include="libs\apexcharts\src\modules\Data.js" />
+    <Content Include="libs\apexcharts\src\modules\DataLabels.js" />
+    <Content Include="libs\apexcharts\src\modules\dimensions\Dimensions.js" />
+    <Content Include="libs\apexcharts\src\modules\dimensions\Grid.js" />
+    <Content Include="libs\apexcharts\src\modules\dimensions\Helpers.js" />
+    <Content Include="libs\apexcharts\src\modules\dimensions\XAxis.js" />
+    <Content Include="libs\apexcharts\src\modules\dimensions\YAxis.js" />
+    <Content Include="libs\apexcharts\src\modules\Events.js" />
+    <Content Include="libs\apexcharts\src\modules\Exports.js" />
+    <Content Include="libs\apexcharts\src\modules\Fill.js" />
+    <Content Include="libs\apexcharts\src\modules\Filters.js" />
+    <Content Include="libs\apexcharts\src\modules\Formatters.js" />
+    <Content Include="libs\apexcharts\src\modules\Graphics.js" />
+    <Content Include="libs\apexcharts\src\modules\helpers\Destroy.js" />
+    <Content Include="libs\apexcharts\src\modules\helpers\InitCtxVariables.js" />
+    <Content Include="libs\apexcharts\src\modules\helpers\Localization.js" />
+    <Content Include="libs\apexcharts\src\modules\helpers\UpdateHelpers.js" />
+    <Content Include="libs\apexcharts\src\modules\legend\Helpers.js" />
+    <Content Include="libs\apexcharts\src\modules\legend\Legend.js" />
+    <Content Include="libs\apexcharts\src\modules\Markers.js" />
+    <Content Include="libs\apexcharts\src\modules\Range.js" />
+    <Content Include="libs\apexcharts\src\modules\Responsive.js" />
+    <Content Include="libs\apexcharts\src\modules\Scales.js" />
+    <Content Include="libs\apexcharts\src\modules\Series.js" />
+    <Content Include="libs\apexcharts\src\modules\settings\Config.js" />
+    <Content Include="libs\apexcharts\src\modules\settings\Defaults.js" />
+    <Content Include="libs\apexcharts\src\modules\settings\Globals.js" />
+    <Content Include="libs\apexcharts\src\modules\settings\Options.js" />
+    <Content Include="libs\apexcharts\src\modules\Theme.js" />
+    <Content Include="libs\apexcharts\src\modules\TimeScale.js" />
+    <Content Include="libs\apexcharts\src\modules\TitleSubtitle.js" />
+    <Content Include="libs\apexcharts\src\modules\Toolbar.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\AxesTooltip.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Intersect.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Labels.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Marker.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Position.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Tooltip.js" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\Utils.js" />
+    <Content Include="libs\apexcharts\src\modules\ZoomPanSelection.js" />
+    <Content Include="libs\apexcharts\src\svgjs\svg.js" />
+    <Content Include="libs\apexcharts\src\utils\DateTime.js" />
+    <Content Include="libs\apexcharts\src\utils\Resize.js" />
+    <Content Include="libs\apexcharts\src\utils\Utils.js" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.rtl.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.rtl.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.rtl.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.rtl.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.rtl.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.rtl.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.min.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.rtl.css" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.rtl.min.css" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.bundle.js" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.bundle.min.js" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.esm.js" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.esm.min.js" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.js" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.min.js" />
+    <Content Include="libs\bootstrap\js\dist\alert.js" />
+    <Content Include="libs\bootstrap\js\dist\base-component.js" />
+    <Content Include="libs\bootstrap\js\dist\button.js" />
+    <Content Include="libs\bootstrap\js\dist\carousel.js" />
+    <Content Include="libs\bootstrap\js\dist\collapse.js" />
+    <Content Include="libs\bootstrap\js\dist\dom\data.js" />
+    <Content Include="libs\bootstrap\js\dist\dom\event-handler.js" />
+    <Content Include="libs\bootstrap\js\dist\dom\manipulator.js" />
+    <Content Include="libs\bootstrap\js\dist\dom\selector-engine.js" />
+    <Content Include="libs\bootstrap\js\dist\dropdown.js" />
+    <Content Include="libs\bootstrap\js\dist\modal.js" />
+    <Content Include="libs\bootstrap\js\dist\offcanvas.js" />
+    <Content Include="libs\bootstrap\js\dist\popover.js" />
+    <Content Include="libs\bootstrap\js\dist\scrollspy.js" />
+    <Content Include="libs\bootstrap\js\dist\tab.js" />
+    <Content Include="libs\bootstrap\js\dist\toast.js" />
+    <Content Include="libs\bootstrap\js\dist\tooltip.js" />
+    <Content Include="libs\bootstrap\js\dist\util\backdrop.js" />
+    <Content Include="libs\bootstrap\js\dist\util\component-functions.js" />
+    <Content Include="libs\bootstrap\js\dist\util\config.js" />
+    <Content Include="libs\bootstrap\js\dist\util\focustrap.js" />
+    <Content Include="libs\bootstrap\js\dist\util\index.js" />
+    <Content Include="libs\bootstrap\js\dist\util\sanitizer.js" />
+    <Content Include="libs\bootstrap\js\dist\util\scrollbar.js" />
+    <Content Include="libs\bootstrap\js\dist\util\swipe.js" />
+    <Content Include="libs\bootstrap\js\dist\util\template-factory.js" />
+    <Content Include="libs\bootstrap\js\index.esm.js" />
+    <Content Include="libs\bootstrap\js\index.umd.js" />
+    <Content Include="libs\bootstrap\js\src\alert.js" />
+    <Content Include="libs\bootstrap\js\src\base-component.js" />
+    <Content Include="libs\bootstrap\js\src\button.js" />
+    <Content Include="libs\bootstrap\js\src\carousel.js" />
+    <Content Include="libs\bootstrap\js\src\collapse.js" />
+    <Content Include="libs\bootstrap\js\src\dom\data.js" />
+    <Content Include="libs\bootstrap\js\src\dom\event-handler.js" />
+    <Content Include="libs\bootstrap\js\src\dom\manipulator.js" />
+    <Content Include="libs\bootstrap\js\src\dom\selector-engine.js" />
+    <Content Include="libs\bootstrap\js\src\dropdown.js" />
+    <Content Include="libs\bootstrap\js\src\modal.js" />
+    <Content Include="libs\bootstrap\js\src\offcanvas.js" />
+    <Content Include="libs\bootstrap\js\src\popover.js" />
+    <Content Include="libs\bootstrap\js\src\scrollspy.js" />
+    <Content Include="libs\bootstrap\js\src\tab.js" />
+    <Content Include="libs\bootstrap\js\src\toast.js" />
+    <Content Include="libs\bootstrap\js\src\tooltip.js" />
+    <Content Include="libs\bootstrap\js\src\util\backdrop.js" />
+    <Content Include="libs\bootstrap\js\src\util\component-functions.js" />
+    <Content Include="libs\bootstrap\js\src\util\config.js" />
+    <Content Include="libs\bootstrap\js\src\util\focustrap.js" />
+    <Content Include="libs\bootstrap\js\src\util\index.js" />
+    <Content Include="libs\bootstrap\js\src\util\sanitizer.js" />
+    <Content Include="libs\bootstrap\js\src\util\scrollbar.js" />
+    <Content Include="libs\bootstrap\js\src\util\swipe.js" />
+    <Content Include="libs\bootstrap\js\src\util\template-factory.js" />
+    <Content Include="libs\jquery\AUTHORS.txt" />
+    <Content Include="libs\jquery\dist\jquery.js" />
+    <Content Include="libs\jquery\dist\jquery.min.js" />
+    <Content Include="libs\jquery\dist\jquery.slim.js" />
+    <Content Include="libs\jquery\dist\jquery.slim.min.js" />
+    <Content Include="libs\jquery\LICENSE.txt" />
+    <Content Include="libs\jquery\src\ajax.js" />
+    <Content Include="libs\jquery\src\ajax\jsonp.js" />
+    <Content Include="libs\jquery\src\ajax\load.js" />
+    <Content Include="libs\jquery\src\ajax\script.js" />
+    <Content Include="libs\jquery\src\ajax\var\location.js" />
+    <Content Include="libs\jquery\src\ajax\var\nonce.js" />
+    <Content Include="libs\jquery\src\ajax\var\rquery.js" />
+    <Content Include="libs\jquery\src\ajax\xhr.js" />
+    <Content Include="libs\jquery\src\attributes.js" />
+    <Content Include="libs\jquery\src\attributes\attr.js" />
+    <Content Include="libs\jquery\src\attributes\classes.js" />
+    <Content Include="libs\jquery\src\attributes\prop.js" />
+    <Content Include="libs\jquery\src\attributes\support.js" />
+    <Content Include="libs\jquery\src\attributes\val.js" />
+    <Content Include="libs\jquery\src\callbacks.js" />
+    <Content Include="libs\jquery\src\core.js" />
+    <Content Include="libs\jquery\src\core\access.js" />
+    <Content Include="libs\jquery\src\core\camelCase.js" />
+    <Content Include="libs\jquery\src\core\DOMEval.js" />
+    <Content Include="libs\jquery\src\core\init.js" />
+    <Content Include="libs\jquery\src\core\isAttached.js" />
+    <Content Include="libs\jquery\src\core\nodeName.js" />
+    <Content Include="libs\jquery\src\core\parseHTML.js" />
+    <Content Include="libs\jquery\src\core\parseXML.js" />
+    <Content Include="libs\jquery\src\core\ready-no-deferred.js" />
+    <Content Include="libs\jquery\src\core\ready.js" />
+    <Content Include="libs\jquery\src\core\readyException.js" />
+    <Content Include="libs\jquery\src\core\stripAndCollapse.js" />
+    <Content Include="libs\jquery\src\core\support.js" />
+    <Content Include="libs\jquery\src\core\toType.js" />
+    <Content Include="libs\jquery\src\core\var\rhtml.js" />
+    <Content Include="libs\jquery\src\core\var\rsingleTag.js" />
+    <Content Include="libs\jquery\src\css.js" />
+    <Content Include="libs\jquery\src\css\addGetHookIf.js" />
+    <Content Include="libs\jquery\src\css\adjustCSS.js" />
+    <Content Include="libs\jquery\src\css\curCSS.js" />
+    <Content Include="libs\jquery\src\css\finalPropName.js" />
+    <Content Include="libs\jquery\src\css\hiddenVisibleSelectors.js" />
+    <Content Include="libs\jquery\src\css\showHide.js" />
+    <Content Include="libs\jquery\src\css\support.js" />
+    <Content Include="libs\jquery\src\css\var\cssExpand.js" />
+    <Content Include="libs\jquery\src\css\var\getStyles.js" />
+    <Content Include="libs\jquery\src\css\var\isHiddenWithinTree.js" />
+    <Content Include="libs\jquery\src\css\var\rboxStyle.js" />
+    <Content Include="libs\jquery\src\css\var\rcustomProp.js" />
+    <Content Include="libs\jquery\src\css\var\rnumnonpx.js" />
+    <Content Include="libs\jquery\src\css\var\swap.js" />
+    <Content Include="libs\jquery\src\data.js" />
+    <Content Include="libs\jquery\src\data\Data.js" />
+    <Content Include="libs\jquery\src\data\var\acceptData.js" />
+    <Content Include="libs\jquery\src\data\var\dataPriv.js" />
+    <Content Include="libs\jquery\src\data\var\dataUser.js" />
+    <Content Include="libs\jquery\src\deferred.js" />
+    <Content Include="libs\jquery\src\deferred\exceptionHook.js" />
+    <Content Include="libs\jquery\src\deprecated.js" />
+    <Content Include="libs\jquery\src\deprecated\ajax-event-alias.js" />
+    <Content Include="libs\jquery\src\deprecated\event.js" />
+    <Content Include="libs\jquery\src\dimensions.js" />
+    <Content Include="libs\jquery\src\effects.js" />
+    <Content Include="libs\jquery\src\effects\animatedSelector.js" />
+    <Content Include="libs\jquery\src\effects\Tween.js" />
+    <Content Include="libs\jquery\src\event.js" />
+    <Content Include="libs\jquery\src\event\trigger.js" />
+    <Content Include="libs\jquery\src\exports\amd.js" />
+    <Content Include="libs\jquery\src\exports\global.js" />
+    <Content Include="libs\jquery\src\jquery.js" />
+    <Content Include="libs\jquery\src\manipulation.js" />
+    <Content Include="libs\jquery\src\manipulation\buildFragment.js" />
+    <Content Include="libs\jquery\src\manipulation\getAll.js" />
+    <Content Include="libs\jquery\src\manipulation\setGlobalEval.js" />
+    <Content Include="libs\jquery\src\manipulation\support.js" />
+    <Content Include="libs\jquery\src\manipulation\var\rscriptType.js" />
+    <Content Include="libs\jquery\src\manipulation\var\rtagName.js" />
+    <Content Include="libs\jquery\src\manipulation\wrapMap.js" />
+    <Content Include="libs\jquery\src\manipulation\_evalUrl.js" />
+    <Content Include="libs\jquery\src\offset.js" />
+    <Content Include="libs\jquery\src\queue.js" />
+    <Content Include="libs\jquery\src\queue\delay.js" />
+    <Content Include="libs\jquery\src\selector-native.js" />
+    <Content Include="libs\jquery\src\selector.js" />
+    <Content Include="libs\jquery\src\selector\contains.js" />
+    <Content Include="libs\jquery\src\selector\escapeSelector.js" />
+    <Content Include="libs\jquery\src\serialize.js" />
+    <Content Include="libs\jquery\src\traversing.js" />
+    <Content Include="libs\jquery\src\traversing\findFilter.js" />
+    <Content Include="libs\jquery\src\traversing\var\dir.js" />
+    <Content Include="libs\jquery\src\traversing\var\rneedsContext.js" />
+    <Content Include="libs\jquery\src\traversing\var\siblings.js" />
+    <Content Include="libs\jquery\src\var\arr.js" />
+    <Content Include="libs\jquery\src\var\class2type.js" />
+    <Content Include="libs\jquery\src\var\document.js" />
+    <Content Include="libs\jquery\src\var\documentElement.js" />
+    <Content Include="libs\jquery\src\var\flat.js" />
+    <Content Include="libs\jquery\src\var\fnToString.js" />
+    <Content Include="libs\jquery\src\var\getProto.js" />
+    <Content Include="libs\jquery\src\var\hasOwn.js" />
+    <Content Include="libs\jquery\src\var\indexOf.js" />
+    <Content Include="libs\jquery\src\var\isFunction.js" />
+    <Content Include="libs\jquery\src\var\isWindow.js" />
+    <Content Include="libs\jquery\src\var\ObjectFunctionString.js" />
+    <Content Include="libs\jquery\src\var\pnum.js" />
+    <Content Include="libs\jquery\src\var\pop.js" />
+    <Content Include="libs\jquery\src\var\push.js" />
+    <Content Include="libs\jquery\src\var\rcheckableType.js" />
+    <Content Include="libs\jquery\src\var\rcssNum.js" />
+    <Content Include="libs\jquery\src\var\rnothtmlwhite.js" />
+    <Content Include="libs\jquery\src\var\rtrimCSS.js" />
+    <Content Include="libs\jquery\src\var\slice.js" />
+    <Content Include="libs\jquery\src\var\sort.js" />
+    <Content Include="libs\jquery\src\var\splice.js" />
+    <Content Include="libs\jquery\src\var\support.js" />
+    <Content Include="libs\jquery\src\var\toString.js" />
+    <Content Include="libs\jquery\src\var\whitespace.js" />
+    <Content Include="libs\jquery\src\wrap.js" />
+    <Content Include="libs\simplebar\dist\simplebar-core.esm.js" />
+    <Content Include="libs\simplebar\dist\simplebar.css" />
+    <Content Include="libs\simplebar\dist\simplebar.esm.js" />
+    <Content Include="libs\simplebar\dist\simplebar.js" />
+    <Content Include="libs\simplebar\dist\simplebar.min.css" />
+    <Content Include="libs\simplebar\dist\simplebar.min.js" />
+    <Content Include="libs\simplebar\dist\simplebar.umd.js" />
+    <Content Include="libs\simplebar\src\helpers.js" />
+    <Content Include="libs\simplebar\src\index.js" />
+    <Content Include="libs\simplebar\src\scrollbar-width.js" />
+    <Content Include="libs\simplebar\src\simplebar.css" />
+    <Content Include="libs\simplebar\src\simplebar.js" />
+    <Content Include="Scripts\AddEditPurchaseOrderForm.js" />
+    <Content Include="Scripts\app.min.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\dashboard.js" />
+    <Content Include="Scripts\helpers.js" />
+    <Content Include="Scripts\index.js" />
+    <Content Include="assets\css\icons\tabler-icons\fonts\tabler-icons.eot" />
+    <Content Include="assets\css\icons\tabler-icons\fonts\tabler-icons.ttf" />
+    <Content Include="assets\css\icons\tabler-icons\fonts\tabler-icons.woff" />
+    <Content Include="assets\css\icons\tabler-icons\fonts\tabler-icons.woff2" />
+    <Content Include="assets\css\styles.min.css.map" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ar.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\be-cyrl.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\be-latn.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ca.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\cs.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\da.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\de.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\el.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\en.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\es.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\et.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\fa.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\fi.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\fr.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\he.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\hi.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\hr.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\hu.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\hy.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\id.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\it.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ja.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ka.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ko.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\lt.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\lv.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ms.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\nb.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\nl.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\pl.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\pt-br.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\pt.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\rs.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ru.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\se.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\sk.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\sl.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\sq.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\th.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\tr.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\ua.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\vi.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\zh-cn.json" />
+    <Content Include="assets\libs\apexcharts\dist\locales\zh-tw.json" />
+    <Content Include="assets\libs\apexcharts\LICENSE" />
+    <Content Include="assets\libs\apexcharts\package.json" />
+    <Content Include="assets\libs\apexcharts\README.md" />
+    <Content Include="assets\libs\apexcharts\src\locales\ar.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\be-cyrl.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\be-latn.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ca.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\cs.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\da.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\de.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\el.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\en.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\es.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\et.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\fa.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\fi.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\fr.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\he.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\hi.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\hr.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\hu.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\hy.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\id.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\it.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ja.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ka.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ko.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\lt.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\lv.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ms.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\nb.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\nl.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\pl.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\pt-br.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\pt.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\rs.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ru.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\se.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\sk.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\sl.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\sq.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\th.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\tr.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\ua.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\vi.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\zh-cn.json" />
+    <Content Include="assets\libs\apexcharts\src\locales\zh-tw.json" />
+    <Content Include="assets\libs\apexcharts\src\modules\tooltip\README.md" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.rtl.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.rtl.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.rtl.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.rtl.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\css\bootstrap.rtl.min.css.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.bundle.js.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.bundle.min.js.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.esm.js.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.esm.min.js.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.js.map" />
+    <Content Include="assets\libs\bootstrap\dist\js\bootstrap.min.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\alert.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\base-component.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\button.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\carousel.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\collapse.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\data.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\event-handler.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\manipulator.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\dom\selector-engine.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\dropdown.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\modal.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\offcanvas.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\popover.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\scrollspy.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\tab.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\toast.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\tooltip.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\backdrop.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\component-functions.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\config.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\focustrap.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\index.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\sanitizer.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\scrollbar.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\swipe.js.map" />
+    <Content Include="assets\libs\bootstrap\js\dist\util\template-factory.js.map" />
+    <Content Include="assets\libs\bootstrap\LICENSE" />
+    <Content Include="assets\libs\bootstrap\package.json" />
+    <Content Include="assets\libs\bootstrap\README.md" />
+    <Content Include="assets\libs\bootstrap\scss\bootstrap-grid.scss" />
+    <Content Include="assets\libs\bootstrap\scss\bootstrap-reboot.scss" />
+    <Content Include="assets\libs\bootstrap\scss\bootstrap-utilities.scss" />
+    <Content Include="assets\libs\bootstrap\scss\bootstrap.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_floating-labels.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_form-check.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_form-control.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_form-range.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_form-select.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_form-text.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_input-group.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_labels.scss" />
+    <Content Include="assets\libs\bootstrap\scss\forms\_validation.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_clearfix.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_color-bg.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_colored-links.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_focus-ring.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_icon-link.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_position.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_ratio.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_stacks.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_stretched-link.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_text-truncation.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_visually-hidden.scss" />
+    <Content Include="assets\libs\bootstrap\scss\helpers\_vr.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_alert.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_backdrop.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_banner.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_border-radius.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_box-shadow.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_breakpoints.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_buttons.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_caret.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_clearfix.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_color-mode.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_color-scheme.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_container.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_deprecate.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_forms.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_gradients.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_grid.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_image.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_list-group.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_lists.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_pagination.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_reset-text.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_resize.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_table-variants.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_text-truncate.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_transition.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_utilities.scss" />
+    <Content Include="assets\libs\bootstrap\scss\mixins\_visually-hidden.scss" />
+    <Content Include="assets\libs\bootstrap\scss\utilities\_api.scss" />
+    <Content Include="assets\libs\bootstrap\scss\vendor\_rfs.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_accordion.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_alert.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_badge.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_breadcrumb.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_button-group.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_buttons.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_card.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_carousel.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_close.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_containers.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_dropdown.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_forms.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_functions.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_grid.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_helpers.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_images.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_list-group.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_maps.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_mixins.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_modal.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_nav.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_navbar.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_offcanvas.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_pagination.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_placeholders.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_popover.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_progress.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_reboot.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_root.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_spinners.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_tables.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_toasts.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_tooltip.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_transitions.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_type.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_utilities.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_variables-dark.scss" />
+    <Content Include="assets\libs\bootstrap\scss\_variables.scss" />
+    <Content Include="assets\libs\jquery\bower.json" />
+    <Content Include="assets\libs\jquery\dist\jquery.min.map" />
+    <Content Include="assets\libs\jquery\dist\jquery.slim.min.map" />
+    <Content Include="assets\libs\jquery\package.json" />
+    <Content Include="assets\libs\jquery\README.md" />
+    <Content Include="assets\libs\simplebar\dist\simplebar-core.esm.js.map" />
+    <Content Include="assets\libs\simplebar\dist\simplebar.esm.js.map" />
+    <Content Include="assets\libs\simplebar\LICENSE" />
+    <Content Include="assets\libs\simplebar\package.json" />
+    <Content Include="assets\libs\simplebar\README.md" />
+    <Content Include="assets\scss\component\_card.scss" />
+    <Content Include="assets\scss\component\_reboot.scss" />
+    <Content Include="assets\scss\layouts\_header.scss" />
+    <Content Include="assets\scss\layouts\_layouts.scss" />
+    <Content Include="assets\scss\layouts\_sidebar.scss" />
+    <Content Include="assets\scss\pages\_dashboard1.scss" />
+    <Content Include="assets\scss\styles.scss" />
+    <Content Include="assets\scss\utilities\_icon-size.scss" />
+    <Content Include="assets\scss\variables\_theme-variables.scss" />
+    <Content Include="assets\scss\variables\_variables.scss" />
+    <Content Include="css\icons\tabler-icons\fonts\tabler-icons.eot" />
+    <Content Include="css\icons\tabler-icons\fonts\tabler-icons.ttf" />
+    <Content Include="css\icons\tabler-icons\fonts\tabler-icons.woff" />
+    <Content Include="css\icons\tabler-icons\fonts\tabler-icons.woff2" />
+    <Content Include="css\styles.min.css.map" />
+    <Content Include="libs\apexcharts\dist\locales\ar.json" />
+    <Content Include="libs\apexcharts\dist\locales\be-cyrl.json" />
+    <Content Include="libs\apexcharts\dist\locales\be-latn.json" />
+    <Content Include="libs\apexcharts\dist\locales\ca.json" />
+    <Content Include="libs\apexcharts\dist\locales\cs.json" />
+    <Content Include="libs\apexcharts\dist\locales\da.json" />
+    <Content Include="libs\apexcharts\dist\locales\de.json" />
+    <Content Include="libs\apexcharts\dist\locales\el.json" />
+    <Content Include="libs\apexcharts\dist\locales\en.json" />
+    <Content Include="libs\apexcharts\dist\locales\es.json" />
+    <Content Include="libs\apexcharts\dist\locales\et.json" />
+    <Content Include="libs\apexcharts\dist\locales\fa.json" />
+    <Content Include="libs\apexcharts\dist\locales\fi.json" />
+    <Content Include="libs\apexcharts\dist\locales\fr.json" />
+    <Content Include="libs\apexcharts\dist\locales\he.json" />
+    <Content Include="libs\apexcharts\dist\locales\hi.json" />
+    <Content Include="libs\apexcharts\dist\locales\hr.json" />
+    <Content Include="libs\apexcharts\dist\locales\hu.json" />
+    <Content Include="libs\apexcharts\dist\locales\hy.json" />
+    <Content Include="libs\apexcharts\dist\locales\id.json" />
+    <Content Include="libs\apexcharts\dist\locales\it.json" />
+    <Content Include="libs\apexcharts\dist\locales\ja.json" />
+    <Content Include="libs\apexcharts\dist\locales\ka.json" />
+    <Content Include="libs\apexcharts\dist\locales\ko.json" />
+    <Content Include="libs\apexcharts\dist\locales\lt.json" />
+    <Content Include="libs\apexcharts\dist\locales\lv.json" />
+    <Content Include="libs\apexcharts\dist\locales\ms.json" />
+    <Content Include="libs\apexcharts\dist\locales\nb.json" />
+    <Content Include="libs\apexcharts\dist\locales\nl.json" />
+    <Content Include="libs\apexcharts\dist\locales\pl.json" />
+    <Content Include="libs\apexcharts\dist\locales\pt-br.json" />
+    <Content Include="libs\apexcharts\dist\locales\pt.json" />
+    <Content Include="libs\apexcharts\dist\locales\rs.json" />
+    <Content Include="libs\apexcharts\dist\locales\ru.json" />
+    <Content Include="libs\apexcharts\dist\locales\se.json" />
+    <Content Include="libs\apexcharts\dist\locales\sk.json" />
+    <Content Include="libs\apexcharts\dist\locales\sl.json" />
+    <Content Include="libs\apexcharts\dist\locales\sq.json" />
+    <Content Include="libs\apexcharts\dist\locales\th.json" />
+    <Content Include="libs\apexcharts\dist\locales\tr.json" />
+    <Content Include="libs\apexcharts\dist\locales\ua.json" />
+    <Content Include="libs\apexcharts\dist\locales\vi.json" />
+    <Content Include="libs\apexcharts\dist\locales\zh-cn.json" />
+    <Content Include="libs\apexcharts\dist\locales\zh-tw.json" />
+    <Content Include="libs\apexcharts\LICENSE" />
+    <Content Include="libs\apexcharts\package.json" />
+    <Content Include="libs\apexcharts\README.md" />
+    <Content Include="libs\apexcharts\src\locales\ar.json" />
+    <Content Include="libs\apexcharts\src\locales\be-cyrl.json" />
+    <Content Include="libs\apexcharts\src\locales\be-latn.json" />
+    <Content Include="libs\apexcharts\src\locales\ca.json" />
+    <Content Include="libs\apexcharts\src\locales\cs.json" />
+    <Content Include="libs\apexcharts\src\locales\da.json" />
+    <Content Include="libs\apexcharts\src\locales\de.json" />
+    <Content Include="libs\apexcharts\src\locales\el.json" />
+    <Content Include="libs\apexcharts\src\locales\en.json" />
+    <Content Include="libs\apexcharts\src\locales\es.json" />
+    <Content Include="libs\apexcharts\src\locales\et.json" />
+    <Content Include="libs\apexcharts\src\locales\fa.json" />
+    <Content Include="libs\apexcharts\src\locales\fi.json" />
+    <Content Include="libs\apexcharts\src\locales\fr.json" />
+    <Content Include="libs\apexcharts\src\locales\he.json" />
+    <Content Include="libs\apexcharts\src\locales\hi.json" />
+    <Content Include="libs\apexcharts\src\locales\hr.json" />
+    <Content Include="libs\apexcharts\src\locales\hu.json" />
+    <Content Include="libs\apexcharts\src\locales\hy.json" />
+    <Content Include="libs\apexcharts\src\locales\id.json" />
+    <Content Include="libs\apexcharts\src\locales\it.json" />
+    <Content Include="libs\apexcharts\src\locales\ja.json" />
+    <Content Include="libs\apexcharts\src\locales\ka.json" />
+    <Content Include="libs\apexcharts\src\locales\ko.json" />
+    <Content Include="libs\apexcharts\src\locales\lt.json" />
+    <Content Include="libs\apexcharts\src\locales\lv.json" />
+    <Content Include="libs\apexcharts\src\locales\ms.json" />
+    <Content Include="libs\apexcharts\src\locales\nb.json" />
+    <Content Include="libs\apexcharts\src\locales\nl.json" />
+    <Content Include="libs\apexcharts\src\locales\pl.json" />
+    <Content Include="libs\apexcharts\src\locales\pt-br.json" />
+    <Content Include="libs\apexcharts\src\locales\pt.json" />
+    <Content Include="libs\apexcharts\src\locales\rs.json" />
+    <Content Include="libs\apexcharts\src\locales\ru.json" />
+    <Content Include="libs\apexcharts\src\locales\se.json" />
+    <Content Include="libs\apexcharts\src\locales\sk.json" />
+    <Content Include="libs\apexcharts\src\locales\sl.json" />
+    <Content Include="libs\apexcharts\src\locales\sq.json" />
+    <Content Include="libs\apexcharts\src\locales\th.json" />
+    <Content Include="libs\apexcharts\src\locales\tr.json" />
+    <Content Include="libs\apexcharts\src\locales\ua.json" />
+    <Content Include="libs\apexcharts\src\locales\vi.json" />
+    <Content Include="libs\apexcharts\src\locales\zh-cn.json" />
+    <Content Include="libs\apexcharts\src\locales\zh-tw.json" />
+    <Content Include="libs\apexcharts\src\modules\tooltip\README.md" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.rtl.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.rtl.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.rtl.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.min.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.rtl.css.map" />
+    <Content Include="libs\bootstrap\dist\css\bootstrap.rtl.min.css.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.bundle.js.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.bundle.min.js.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.esm.js.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.esm.min.js.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.js.map" />
+    <Content Include="libs\bootstrap\dist\js\bootstrap.min.js.map" />
+    <Content Include="libs\bootstrap\js\dist\alert.js.map" />
+    <Content Include="libs\bootstrap\js\dist\base-component.js.map" />
+    <Content Include="libs\bootstrap\js\dist\button.js.map" />
+    <Content Include="libs\bootstrap\js\dist\carousel.js.map" />
+    <Content Include="libs\bootstrap\js\dist\collapse.js.map" />
+    <Content Include="libs\bootstrap\js\dist\dom\data.js.map" />
+    <Content Include="libs\bootstrap\js\dist\dom\event-handler.js.map" />
+    <Content Include="libs\bootstrap\js\dist\dom\manipulator.js.map" />
+    <Content Include="libs\bootstrap\js\dist\dom\selector-engine.js.map" />
+    <Content Include="libs\bootstrap\js\dist\dropdown.js.map" />
+    <Content Include="libs\bootstrap\js\dist\modal.js.map" />
+    <Content Include="libs\bootstrap\js\dist\offcanvas.js.map" />
+    <Content Include="libs\bootstrap\js\dist\popover.js.map" />
+    <Content Include="libs\bootstrap\js\dist\scrollspy.js.map" />
+    <Content Include="libs\bootstrap\js\dist\tab.js.map" />
+    <Content Include="libs\bootstrap\js\dist\toast.js.map" />
+    <Content Include="libs\bootstrap\js\dist\tooltip.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\backdrop.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\component-functions.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\config.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\focustrap.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\index.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\sanitizer.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\scrollbar.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\swipe.js.map" />
+    <Content Include="libs\bootstrap\js\dist\util\template-factory.js.map" />
+    <Content Include="libs\bootstrap\LICENSE" />
+    <Content Include="libs\bootstrap\package.json" />
+    <Content Include="libs\bootstrap\README.md" />
+    <Content Include="libs\bootstrap\scss\bootstrap-grid.scss" />
+    <Content Include="libs\bootstrap\scss\bootstrap-reboot.scss" />
+    <Content Include="libs\bootstrap\scss\bootstrap-utilities.scss" />
+    <Content Include="libs\bootstrap\scss\bootstrap.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_floating-labels.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_form-check.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_form-control.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_form-range.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_form-select.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_form-text.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_input-group.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_labels.scss" />
+    <Content Include="libs\bootstrap\scss\forms\_validation.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_clearfix.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_color-bg.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_colored-links.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_focus-ring.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_icon-link.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_position.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_ratio.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_stacks.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_stretched-link.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_text-truncation.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_visually-hidden.scss" />
+    <Content Include="libs\bootstrap\scss\helpers\_vr.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_alert.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_backdrop.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_banner.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_border-radius.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_box-shadow.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_breakpoints.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_buttons.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_caret.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_clearfix.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_color-mode.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_color-scheme.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_container.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_deprecate.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_forms.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_gradients.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_grid.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_image.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_list-group.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_lists.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_pagination.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_reset-text.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_resize.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_table-variants.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_text-truncate.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_transition.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_utilities.scss" />
+    <Content Include="libs\bootstrap\scss\mixins\_visually-hidden.scss" />
+    <Content Include="libs\bootstrap\scss\utilities\_api.scss" />
+    <Content Include="libs\bootstrap\scss\vendor\_rfs.scss" />
+    <Content Include="libs\bootstrap\scss\_accordion.scss" />
+    <Content Include="libs\bootstrap\scss\_alert.scss" />
+    <Content Include="libs\bootstrap\scss\_badge.scss" />
+    <Content Include="libs\bootstrap\scss\_breadcrumb.scss" />
+    <Content Include="libs\bootstrap\scss\_button-group.scss" />
+    <Content Include="libs\bootstrap\scss\_buttons.scss" />
+    <Content Include="libs\bootstrap\scss\_card.scss" />
+    <Content Include="libs\bootstrap\scss\_carousel.scss" />
+    <Content Include="libs\bootstrap\scss\_close.scss" />
+    <Content Include="libs\bootstrap\scss\_containers.scss" />
+    <Content Include="libs\bootstrap\scss\_dropdown.scss" />
+    <Content Include="libs\bootstrap\scss\_forms.scss" />
+    <Content Include="libs\bootstrap\scss\_functions.scss" />
+    <Content Include="libs\bootstrap\scss\_grid.scss" />
+    <Content Include="libs\bootstrap\scss\_helpers.scss" />
+    <Content Include="libs\bootstrap\scss\_images.scss" />
+    <Content Include="libs\bootstrap\scss\_list-group.scss" />
+    <Content Include="libs\bootstrap\scss\_maps.scss" />
+    <Content Include="libs\bootstrap\scss\_mixins.scss" />
+    <Content Include="libs\bootstrap\scss\_modal.scss" />
+    <Content Include="libs\bootstrap\scss\_nav.scss" />
+    <Content Include="libs\bootstrap\scss\_navbar.scss" />
+    <Content Include="libs\bootstrap\scss\_offcanvas.scss" />
+    <Content Include="libs\bootstrap\scss\_pagination.scss" />
+    <Content Include="libs\bootstrap\scss\_placeholders.scss" />
+    <Content Include="libs\bootstrap\scss\_popover.scss" />
+    <Content Include="libs\bootstrap\scss\_progress.scss" />
+    <Content Include="libs\bootstrap\scss\_reboot.scss" />
+    <Content Include="libs\bootstrap\scss\_root.scss" />
+    <Content Include="libs\bootstrap\scss\_spinners.scss" />
+    <Content Include="libs\bootstrap\scss\_tables.scss" />
+    <Content Include="libs\bootstrap\scss\_toasts.scss" />
+    <Content Include="libs\bootstrap\scss\_tooltip.scss" />
+    <Content Include="libs\bootstrap\scss\_transitions.scss" />
+    <Content Include="libs\bootstrap\scss\_type.scss" />
+    <Content Include="libs\bootstrap\scss\_utilities.scss" />
+    <Content Include="libs\bootstrap\scss\_variables-dark.scss" />
+    <Content Include="libs\bootstrap\scss\_variables.scss" />
+    <Content Include="libs\jquery\bower.json" />
+    <Content Include="libs\jquery\dist\jquery.min.map" />
+    <Content Include="libs\jquery\dist\jquery.slim.min.map" />
+    <Content Include="libs\jquery\package.json" />
+    <Content Include="libs\jquery\README.md" />
+    <Content Include="libs\simplebar\dist\simplebar-core.esm.js.map" />
+    <Content Include="libs\simplebar\dist\simplebar.esm.js.map" />
+    <Content Include="libs\simplebar\LICENSE" />
+    <Content Include="libs\simplebar\package.json" />
+    <Content Include="libs\simplebar\README.md" />
+    <Content Include="Views\Shared\_CircularLoader.cshtml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\scrollbar-width.js" />
+    <Content Include="Scripts\sidebarmenu.js" />
+    <Content Include="Scripts\simplebar.js" />
+    <None Include="Scripts\_references.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\User\UserProfile.cshtml" />
+    <Content Include="Views\User\UserLogin.cshtml" />
+    <Content Include="Views\User\UserRegister.cshtml" />
+    <Content Include="Views\PurchaseOrder\Index.cshtml" />
+    <Content Include="Views\PurchaseOrder\_PurchaseOrderTable.cshtml" />
+    <Content Include="Views\PurchaseOrder\AddEditPurchaseOrderForm.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Content\images\" />
+    <Folder Include="Content\Loader\" />
+    <Folder Include="Uploads\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InventoryManagementSystemClassLibrary\InventoryManagementSystemClassLibrary.csproj">
+      <Project>{468999df-ccc5-4770-a446-cc6746ac78fb}</Project>
+      <Name>InventoryManagementSystemClassLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="assets\libs\apexcharts\types\apexcharts.d.ts" />
+    <TypeScriptCompile Include="assets\libs\simplebar\dist\simplebar.d.ts" />
+    <TypeScriptCompile Include="libs\apexcharts\types\apexcharts.d.ts" />
+    <TypeScriptCompile Include="libs\simplebar\dist\simplebar.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52414</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:52414/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,8 @@
+<svg width="174" height="26" viewBox="0 0 174 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="174" height="26" fill="white"></rect>
+  <path d="M0 0H26V26H0V0Z" fill="#615DFF"></path>
+  <path d="M6 6H20V20H6V6Z" fill="#3DD9EB"></path>
+  <text x="30" y="18" font-family="Arial, sans-serif" font-size="12" fill="#11142D" font-weight="bold">
+    Inventory Management
+  </text>
+</svg>
